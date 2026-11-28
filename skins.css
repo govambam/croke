@@ -29,3 +29,12 @@ header,.settings {display:flex; flex-wrap:wrap; gap:12px; align-items:center}
 [data-skin="paper"] .felt {border:2px solid var(--ink);border-radius:3px;box-shadow:4px 4px var(--ink)}
 [data-skin="paper"] .rim-detail {fill:url(#halftone)}
 [data-skin="paper"] .score {border:1px solid var(--ink);border-radius:0;box-shadow:2px 2px var(--ink)}
+.felt #surface {touch-action:none;user-select:none}
+#clock {display:flex;align-items:center;gap:14px;background:var(--light);color:var(--dark);padding:12px 16px;border-radius:8px;margin-bottom:10px}
+#clock[data-owner="Ebony"] {background:var(--dark);color:var(--light)}
+#clock small {color:inherit} #clock h2 {font:bold 30px/1.15 Georgia,serif}
+#badge {width:44px;height:44px;border:3px double currentColor;border-radius:50%;display:grid;place-items:center;font:700 23px Georgia}
+#finish {width:100%;min-height:54px;background:var(--legend);color:var(--felt);margin-top:10px;font-size:20px;font-weight:bold}
+#finish:disabled {opacity:.65} #hint {color:var(--legend);text-align:center;font-size:14px;margin-top:6px}
+#ghost {opacity:.83} .gutter-label {fill:#fff;font:bold 7px system-ui;letter-spacing:1px;paint-order:stroke;stroke:#2e2933;stroke-width:2px}
+#actions {display:inline-flex;margin:0 4px 0 0}

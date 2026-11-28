@@ -2,9 +2,9 @@
 
 Open **[the scoring table](index.html)** in a browser. No build, dependencies, or sign-in required. To try it on a phone on your network, serve this directory with `python3 -m http.server 8000` and open the server’s local-network address on the phone.
 
-1. After each physical shot, tap the board to place the shooter's new disc, or choose **Bank 20** or **Ditch / foul**.
-2. Select any disc that moved. Tap its new position, bank it, or remove it. The live totals update immediately.
-3. Choose **Finish turn** to pass play. After the sixteenth shot, **Score round** records the result. The scorecard keeps raw totals separate from game points.
+1. The banner names the shooter, and their disc follows the pointer. Click or tap the landing spot, or tap the gutter for an invalid shot. Use **Bank 20** for a confirmed sink.
+2. Drag any displaced disc to its new position or into the gutter. Selecting a disc and then tapping its destination also works.
+3. Tap the large **Next turn** paddle below the board, or press **Space** while using the board. After the sixteenth shot the same control scores the round. Undo reverses placements, removals, or handoffs.
 
 Singles is playable; the three- and four-player selectors are placeholders. Switching modes doesn't reset the singles game. The scorekeeper decides contact and shot legality on the physical board.
 
