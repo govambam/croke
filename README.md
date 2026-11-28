@@ -8,4 +8,6 @@ Open **[the scoring table](index.html)** in a browser. No build, dependencies, o
 
 Singles is playable; the three- and four-player selectors are placeholders. Switching modes doesn't reset the singles game. The scorekeeper decides contact and shot legality on the physical board.
 
-Compare the three [board mockups](mockups.html): Maple Club, Night Signal, and Paper League. See [the scoring design and rules source](DESIGN.md) for engine details. Run `node --test engine.test.js` with Node 18 or later for the scoring tests.
+Choose **Skin** above the board to switch between **Maple Club**, **Night Signal**, and **Paper League** at any point. Your position, score, and undo history stay intact. The browser remembers your skin when storage is available; a new browser starts with Maple Club. [Compare the original designs](mockups.html).
+
+See [the scoring design and rules source](DESIGN.md) for engine details. Run `node --test engine.test.js` with Node 18 or later for the scoring tests.
