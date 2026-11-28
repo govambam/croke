@@ -1,0 +1,41 @@
+:root {
+  --rim:#79573a; --ditch:#493424; --face:url(#wood); --grain:url(#grain);
+  --ink:#725031; --peg:#64482e; --cap:#e2be68; --light:#fff0c7; --dark:#40261e;
+  --felt:#283f34; --legend:#f3e8cb; --focus:#ac350b;
+}
+:root[data-skin="night"] {
+  --rim:#80c9b6; --ditch:#152e39; --face:#24454d; --middle:#284e53; --inner:#2e595c; --grain:none;
+  --ink:#79bcaa; --peg:#102e38; --cap:#73f3b4; --light:#c2fbdf; --dark:#15232d;
+  --felt:#102b35; --legend:#a3f6cc; --focus:#ffcf70;
+}
+:root[data-skin="paper"] {
+  --rim:#fce9ba; --ditch:#435697; --face:#fff1ce; --middle:#f8c59d; --inner:#f5ad80; --grain:none;
+  --ink:#443e5f; --peg:#302c46; --cap:#f58150; --light:#fff9da; --dark:#303d83;
+  --felt:#f4b687; --legend:#302b45; --focus:#921529;
+}
+header,.settings {display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+.felt {background:var(--felt)}
+.felt small,.legend {color:var(--legend)}
+.rim {fill:var(--rim);stroke:var(--ink)} .ditch {fill:var(--ditch)}
+.rim-detail {fill:none;stroke:var(--ink)} .field {fill:var(--face);stroke:var(--ink)}
+.middle {fill:var(--middle,none)} .inner {fill:var(--inner,none)} .texture {fill:var(--grain)}
+.line {fill:none;stroke:var(--ink)} .peg,.hole {fill:var(--peg);stroke:var(--cap)}
+.ivory .disc,.ebony text {fill:var(--light)} .ebony .disc,.ivory text {fill:var(--dark)}
+.disc {stroke:var(--ink)} .selected,#cursor {stroke:var(--focus)}
+.score {background:var(--light);color:var(--dark)} .score:nth-child(2) {background:var(--dark);color:var(--light)}
+[data-skin="night"] .felt {background-image:linear-gradient(#64c2a90c 1px,transparent 1px),linear-gradient(90deg,#64c2a90c 1px,transparent 1px);background-size:18px 18px}
+[data-skin="night"] .rim-detail {stroke:var(--cap);stroke-width:3;stroke-dasharray:1 7}
+[data-skin="night"] .felt small,[data-skin="night"] .score b {font-family:ui-monospace,monospace}
+[data-skin="paper"] .felt {border:2px solid var(--ink);border-radius:3px;box-shadow:4px 4px var(--ink)}
+[data-skin="paper"] .rim-detail {fill:url(#halftone)}
+[data-skin="paper"] .score {border:1px solid var(--ink);border-radius:0;box-shadow:2px 2px var(--ink)}
+.felt #surface {touch-action:none;user-select:none}
+#clock {display:flex;align-items:center;gap:14px;background:var(--felt);color:var(--legend);padding:12px 16px;border-radius:8px;margin-bottom:10px}
+#clock[data-owner="Ivory"] {background:var(--light);color:var(--dark)}
+#clock[data-owner="Ebony"] {background:var(--dark);color:var(--light)}
+#clock small {color:inherit} #clock h2 {font:bold 30px/1.15 Georgia,serif}
+#badge {width:44px;height:44px;border:3px double currentColor;border-radius:50%;display:grid;place-items:center;font:700 23px Georgia}
+#finish {width:100%;min-height:54px;background:var(--legend);color:var(--felt);margin-top:10px;font-size:20px;font-weight:bold}
+#finish:disabled {opacity:.65} #hint {color:var(--legend);text-align:center;font-size:14px;margin-top:6px}
+#ghost {opacity:.83} .gutter-label {fill:#fff;font:bold 7px system-ui;letter-spacing:1px;paint-order:stroke;stroke:#2e2933;stroke-width:2px}
+#actions {display:inline-flex;margin:0 4px 0 0}
