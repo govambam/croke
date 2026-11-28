@@ -30,7 +30,8 @@ header,.settings {display:flex; flex-wrap:wrap; gap:12px; align-items:center}
 [data-skin="paper"] .rim-detail {fill:url(#halftone)}
 [data-skin="paper"] .score {border:1px solid var(--ink);border-radius:0;box-shadow:2px 2px var(--ink)}
 .felt #surface {touch-action:none;user-select:none}
-#clock {display:flex;align-items:center;gap:14px;background:var(--light);color:var(--dark);padding:12px 16px;border-radius:8px;margin-bottom:10px}
+#clock {display:flex;align-items:center;gap:14px;background:var(--felt);color:var(--legend);padding:12px 16px;border-radius:8px;margin-bottom:10px}
+#clock[data-owner="Ivory"] {background:var(--light);color:var(--dark)}
 #clock[data-owner="Ebony"] {background:var(--dark);color:var(--light)}
 #clock small {color:inherit} #clock h2 {font:bold 30px/1.15 Georgia,serif}
 #badge {width:44px;height:44px;border:3px double currentColor;border-radius:50%;display:grid;place-items:center;font:700 23px Georgia}

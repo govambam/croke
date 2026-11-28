@@ -45,7 +45,8 @@
     el('round').textContent = done ? 'Game complete' : `Round ${game.results.length+1} / 4`;
     el('turn').textContent = done ? 'Final result' : `At the board · Turn ${game.turn+1} of 16`;
     el('prompt').textContent = done ? points[0]===points[1] ? 'Game tied' : `${names[+(points[1]>points[0])]} wins` : `${active}’s turn`;
-    el('clock').dataset.owner = active;
+    if (done) delete el('clock').dataset.owner;
+    else el('clock').dataset.owner = active;
     el('badge').textContent = done ? '✓' : active[0];
     el('hint').textContent = done ? 'The scorecard has all four rounds.' : current ? `Editing ${names[current.owner]}: tap its destination, including the gutter.` : game.entered ? 'Drag any displaced discs, then pass play.' : 'Tap to place your disc. Invalid shot? Tap the gutter.';
     el('scores').innerHTML = names.map((name,i) => `<div class="score"><small>${name}</small><b>${Number(raw[i])}</b><span>${Number(bank[i])} banked 20s</span></div>`).join('');
