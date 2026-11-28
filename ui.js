@@ -69,21 +69,22 @@
   }
   function tap(x,y) {
     if (game.results.length===4 || Math.hypot(x,y)>222) return;
-    const hit = game.discs.find(disc => Math.hypot(disc.x-x,disc.y-y)<=Singles.board.disc);
-    if (hit) { selected = selected===hit.id ? null : hit.id; message=selected===null?'Selection cleared.':`${names[hit.owner]} disc selected.`; render(); }
+    const hit = hitAt({x,y},selected);
+    if (hit) { selected = hit.id; message=`${names[hit.owner]} disc selected.`; render(); }
     else record('place',x,y);
   }
   function boardPoint(event) { return new DOMPoint(event.clientX,event.clientY).matrixTransform(surface.getScreenCTM().inverse()); }
-  function hitAt(point) { return game.discs.find(disc=>Math.hypot(disc.x-point.x,disc.y-point.y)<=Singles.board.disc); }
+  function hitAt(point,exclude=null) { return game.discs.find(disc=>disc.id!==exclude && Math.hypot(disc.x-point.x,disc.y-point.y)<=Singles.board.disc); }
   function dropPoint(point) { return {x:point.x-gesture.offset.x,y:point.y-gesture.offset.y}; }
   function preview() {
     const dragging = gesture?.dragging;
     const point = dragging && hover ? dropPoint(hover) : hover;
     const disc = dragging ? gesture.hit : game.discs.find(piece=>piece.id===selected);
-    const visible = point && Math.hypot(point.x,point.y)<=222 && game.results.length<4 && (dragging || (!hitAt(point) && (disc || !game.entered)));
+    const target = point && hitAt(point,selected);
+    const visible = point && Math.hypot(point.x,point.y)<=222 && game.results.length<4 && (dragging || (!target && (disc || !game.entered)));
     const ghost = el('ghost');
     ghost.setAttribute('visibility', visible?'visible':'hidden');
-    surface.style.cursor = dragging?'grabbing': hover && hitAt(hover)?'grab':visible?'none':'crosshair';
+    surface.style.cursor = dragging?'grabbing':target?'grab':visible?'none':'crosshair';
     if (!visible) return;
     const owner = disc?.owner ?? Singles.shooter(game);
     ghost.setAttribute('class',owner?'ebony':'ivory');
